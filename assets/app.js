@@ -99,7 +99,7 @@ $('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.trim();if(!v)retur
 
 
 // Discord has no profile link by name, so copy it
-$('dsc').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText('yosemite0057')}catch{ok=0}$('dsn').textContent=ok?'yosemite0057, copied':'Add me as yosemite0057'};
+$('dsc').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText('yosemite0057')}catch{ok=0}$('dsc').textContent=ok?'Copied yosemite0057':'Discord: yosemite0057'};
 
 // Menu follows the page
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash)),scr=()=>{const y=innerHeight*.45;let b=links.length-1,t=-1e9;secs.forEach((s,i)=>{const r=s.getBoundingClientRect().top;if(r<=y&&r>t){t=r;b=i}});links.forEach((a,i)=>{a.classList.toggle('on',i===b);if(i===b)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});if(!anim)anim=requestAnimationFrame(tick)};
