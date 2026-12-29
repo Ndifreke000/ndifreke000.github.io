@@ -24,3 +24,9 @@ The chat box gives prepared answers. It does not use live AI or send messages an
 - **Kaduna AMR Watch:** synthetic data about invented patients.
 
 The CV is kept out of this repository because it holds contact details.
+
+## 3D and 2D views
+
+The menu button switches between the two views and remembers the choice. The 2D view has no 3D scene, web font, card pictures or animation. It opens by itself when the browser reports data saving, a 2G connection or very little memory. Add `?view=2d` or `?view=3d` to the address to force one.
+
+Open source figures (240+ merged pull requests, 80+ projects) were counted from GitHub search on 29 December 2026. They leave out my own accounts and groups.

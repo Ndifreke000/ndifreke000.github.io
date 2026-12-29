@@ -53,22 +53,23 @@ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl
 const D=new Float32Array(N*7),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,D.byteLength,gl.DYNAMIC_DRAW);
 for(const [l,n,o] of [[2,4,0],[3,3,16]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,28,o);gl.vertexAttribDivisor(l,1)}
 gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
-let W,H,live=N,ox=0,oy=0,dm=0;const size=()=>{const r=min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;const hl=document.querySelector('.hero .lead')?.getBoundingClientRect(),hs=document.querySelector('.hero .side')?.getBoundingClientRect();if(hl&&hs)hy=1-(hl.bottom+hs.top+2*scrollY)/H;cv.width=W*r;cv.height=H*r;gl.viewport(0,0,cv.width,cv.height);dirty=true};size();addEventListener('resize',size);addEventListener('scroll',()=>dirty=true,{passive:true});
+let W,H,live=small?1300:2300,ox=0,oy=0,dm=0;const size=()=>{const r=min(devicePixelRatio||1,small?1.5:1);W=innerWidth;H=innerHeight;const hl=document.querySelector('.hero .lead')?.getBoundingClientRect(),hs=document.querySelector('.hero .side')?.getBoundingClientRect();if(hl&&hs)hy=1-(hl.bottom+hs.top+2*scrollY)/H;cv.width=W*r;cv.height=H*r;gl.viewport(0,0,cv.width,cv.height);dirty=true};size();addEventListener('resize',size);addEventListener('scroll',()=>dirty=true,{passive:true});
 const ramp=(c,k,j)=>{k=k<0?0:k>1?1:k;return k<.5?c[0][j]+(c[1][j]-c[0][j])*k*2:c[1][j]+(c[2][j]-c[1][j])*(k*2-1)};
 const hero=$('top');hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,p,h1'))return;drag={x:e.clientX,y:e.clientY,m:0}});
 addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;if(drag){const a=e.clientX-drag.x,b=e.clientY-drag.y;drag.m+=abs(a)+abs(b);vy=a*.007;vx=b*.004;ry+=vy;rx=max(-1.2,min(1.2,rx+vx));drag.x=e.clientX;drag.y=e.clientY;dirty=true}});
 addEventListener('pointerup',()=>{if(drag&&drag.m<6&&!still)boom=1;drag=null});addEventListener('pointercancel',()=>drag=null);
-let OV=null;const a=[0,0,0,0,0],b=[0,0,0,0,0];let last=0,slow=0;
-const frame=now=>{requestAnimationFrame(frame);const raw=OV?0:(now-last)/1000,dt=min(.05,raw);last=now;if(document.hidden)return;
+let OV=null;const a=[0,0,0,0,0],b=[0,0,0,0,0];let last=0,slow=0,ls=-1e9;addEventListener('scroll',()=>ls=performance.now(),{passive:true});
+// 30 frames a second on the first screen, 15 behind the content, and none while the page is scrolling
+const frame=now=>{requestAnimationFrame(frame);const hero=scrollY<H*.7;if(document.hidden||(!OV&&(now-last<(hero?30:62)||(!hero&&now-ls<180))))return;const raw=OV?0:(now-last)/1000,dt=min(.1,raw);last=now;
  const moving=!paused||since<MORPH||boom>.01||abs(vy)>.0005;if(!moving&&!dirty)return;dirty=false;
- if(raw>.034&&raw<.5)slow++;else slow=max(0,slow-1);if(slow>40&&live>900){live=floor(live*.8);slow=0}
+ if(hero&&raw>.05&&raw<.5)slow++;else slow=max(0,slow-1);if(slow>15){slow=0;if(live>1000)live=floor(live*.75);else dispatchEvent(new Event('slowpc'))}
  since+=dt;if(!paused){clock+=dt;if(since>HOLD+MORPH&&!drag)go(1)}boom*=Math.exp(-dt*1.9);if(boom<.01)boom=0;
  if(!drag){vy*=.94;vx*=.9;ry+=vy+(paused?0:dt*.22);rx+=vx+(.28-rx)*dt*.6}
  const m=since/MORPH,P=V[prev],Q=V[cur],t=clock,flat=cur===12||cur===14,fp=prev===12||prev===14;
  for(let n=0;n<live;n++){const i=O_[n];Q[3](i,t,b);let x=b[0],y=b[1],z=b[2],s=b[3],e=1;
   if(m<1.4){e=max(0,min(1,m*1.5-A[i]*.5));e=e*e*(3-2*e);if(e<1){P[3](i,t,a);const w=sin(e*PI)*.9;x=a[0]+(x-a[0])*e+(B[i]-.5)*w*2;y=a[1]+(y-a[1])*e+(C[i]-.5)*w*2;z=a[2]+(z-a[2])*e+(A[i]-.5)*w*2;s=a[3]+(s-a[3])*e}}
   if(boom){const k=boom*boom*1.6;x+=(A[i]-.5)*k*4;y+=(B[i]-.5)*k*4;z+=(C[i]-.5)*k*4}
-  const j=n*7;D[j]=x;D[j+1]=y;D[j+2]=z;D[j+3]=small?s*1.3:s;for(let c=0;c<3;c++){const v=ramp(Q[4],b[4],c);D[j+4+c]=e<1?ramp(P[4],a[4],c)*(1-e)+v*e:v}}
+  const j=n*7;D[j]=x;D[j+1]=y;D[j+2]=z;D[j+3]=OV&&!small?s:s*(small?1.4:1.13);for(let c=0;c<3;c++){const v=ramp(Q[4],b[4],c);D[j+4+c]=e<1?ramp(P[4],a[4],c)*(1-e)+v*e:v}}
  const g=min(1,m),bg=[0,1,2].map(c=>P[1][c]*(1-g)+Q[1][c]*g);
  const sc=scrollY/H,wide=W>900,tx=wide?.5*sin(max(0,sc-.35)*1.05):0,ty=wide?(sc<.4?-.2+sc*.5:0):sc<.5?hy+sc*2:0,td=min(.62,max(0,(sc-.35)*.9)),es=still?1:min(1,dt*5);ox+=(tx-ox)*es;oy+=(ty-oy)*es;dm+=(td-dm)*es;if(OV){ox=OV.ox??ox;oy=OV.oy??oy;dm=OV.dm??0}else if(abs(td-dm)>.004||abs(tx-ox)>.004||abs(ty-oy)>.004)dirty=true;
  // Letters sway instead of spinning, so they stay readable
