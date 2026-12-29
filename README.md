@@ -1,32 +1,36 @@
-# Personal site
+# Ndifreke Ekanem, portfolio
 
-Source for the portfolio of Ndifreke Ekanem, who works with data in Abuja, Nigeria.
+My personal site: selected work, sixteen projects that sort themselves as you scroll, demos you can change, and where I have worked and studied. Plain HTML, CSS and JavaScript, with no build step.
 
-It is a plain HTML, CSS and JavaScript site, so there is nothing to install or build. To view it, run `python3 -m http.server` in this folder and open http://localhost:8000.
+## Run it
 
-| File | Contents |
+```
+python3 -m http.server 8765
+```
+
+Then open http://127.0.0.1:8765.
+
+## Files
+
+| File | What it holds |
 | --- | --- |
-| `index.html` | Page structure, text and styles |
-| `assets/data.js` | All projects, jobs, education and the Excel cost lines. Edit this file to change them |
-| `assets/app.js` | Project cards that rearrange on scroll, the spreadsheet, charts, project details and the chat box |
-| `assets/scene.js` | The 15 moving 3D scenes in the background, drawn with WebGL2 |
-| `assets/books.js` | Five closest matches for each of 673 books |
-| `assets/cities.js` | Yearly averages for eight cities |
+| `index.html` | Page text, styles and the desk drawing |
+| `assets/app.js` | Previews, sorting, demos, project details and the question box |
+| `assets/data.js` | Projects, jobs and the cost model figures |
+| `assets/books.js` | Book suggestions from my recommender (673 books) |
+| `assets/cities.js` | Synthetic data for eight cities, 2015 to 2024 |
 
-The chat box gives prepared answers. It does not use live AI or send messages anywhere.
+## About the numbers
 
-## Where the numbers come from
+- The Excel cost model starts with sample figures, not a real company's.
+- The unemployment and house price data is synthetic.
+- The staff figures come from a case study.
+- Open source figures were counted from GitHub search on 29 December 2026. They leave out my own accounts and groups.
 
-- **Excel cost model:** sample figures from [the workbook](https://github.com/Ndifreke000/IT-Cost-Benefit-Analysis-Model-for-Digital-Transformation). They do not describe a real company.
-- **Book finder:** a nearest neighbours model trained on 49,136 Book-Crossing ratings.
-- **City chart:** synthetic data. It shows a method and is not a finding about Nigeria.
-- **HR figures:** a case study of 50 people.
-- **Kaduna AMR Watch:** synthetic data about invented patients.
+## Slow connections
 
-The CV is kept out of this repository because it holds contact details.
+When the browser reports data saving or a 2G connection, project previews show text without pictures.
 
-## 3D and 2D views
+## Credits
 
-The menu button switches between the two views and remembers the choice. The 2D view has no 3D scene, web font, card pictures or animation. It opens by itself when the browser reports data saving, a 2G connection or very little memory. Add `?view=2d` or `?view=3d` to the address to force one.
-
-Open source figures (240+ merged pull requests, 80+ projects) were counted from GitHub search on 29 December 2026. They leave out my own accounts and groups.
+The layout was inspired by [Sergio Aoun's site](https://www.sergioaoun.com/), found on Awwwards. The drawing, words and code are my own. Fonts are Young Serif and Hanken Grotesk, both under the SIL Open Font License. The earlier 3D version is on the `3d-version` branch.
