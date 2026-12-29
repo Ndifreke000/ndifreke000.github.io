@@ -8,7 +8,7 @@ My personal site: selected work, sixteen projects that sort themselves as you sc
 python3 -m http.server 8765
 ```
 
-Then open http://127.0.0.1:8765.
+Then open http://127.0.0.1:8765. The live site is https://ndifreke000.github.io.
 
 ## Files
 
@@ -17,6 +17,8 @@ Then open http://127.0.0.1:8765.
 | `index.html` | Page text, styles and the desk drawing |
 | `assets/app.js` | Previews, sorting, demos, project details and the question box |
 | `assets/clips/` | Seven short clips that play in the project previews |
+| `assets/meet.mp4` | My animated introduction |
+| `assets/viction.js` | Figures published in my Viction dashboard on Dune |
 | `assets/data.js` | Projects, jobs and the cost model figures |
 | `assets/books.js` | Book suggestions from my recommender (673 books) |
 | `assets/cities.js` | Synthetic data for eight cities, 2015 to 2024 |
@@ -25,6 +27,7 @@ Then open http://127.0.0.1:8765.
 
 - The Excel cost model starts with sample figures, not a real company's.
 - The unemployment and house price data is synthetic.
+- The Viction charts use the figures written up in my Dune dashboard in January 2025.
 - The staff figures come from a case study.
 - Open source figures were counted from GitHub search on 29 December 2026. They leave out my own accounts and groups.
 

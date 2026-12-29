@@ -9,6 +9,10 @@ $('prs').href=PRS;
 const lamp=$('lamp'),flip=()=>{const d=$('desk'),off=!d.classList.contains('dark');d.classList.toggle('dark',off);d.querySelector('.night').classList.toggle('off',!off);d.querySelectorAll('.cone').forEach(c=>c.style.opacity=off?.62:'')};
 lamp.onclick=flip;lamp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
 
+// My character looks toward the pointer
+if(!still&&matchMedia('(hover:hover)').matches)$('hero').addEventListener('pointermove',e=>{const r=$('me').getBoundingClientRect(),dy=(e.clientY-r.top-r.height*.35)/innerHeight;$('me').style.setProperty('--a',Math.max(-3,Math.min(3.5,dy*7)).toFixed(2))},{passive:true});
+$('wf').onclick=()=>$('fv').play().catch(()=>{});
+
 // Jobs and university
 $('jobs').innerHTML=JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${j[0]}<br>${j[3]}</p><div><h3>${j[1]}</h3><p>${j[2]}</p></div><ul>${j[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
@@ -49,6 +53,21 @@ const scat=()=>{
   for(const [n,f] of mode==='pa'?[['',all]]:by){el(s,'line',{x1:x(f.lo),x2:x(f.hi),y1:y(f.f(f.lo)),y2:y(f.f(f.hi)),stroke:'var(--hot)','stroke-width':3,'stroke-linecap':'round','pointer-events':'none'});if(n==='Lagos')el(s,'text',{x:x(f.hi)+8,y:y(f.f(f.hi))+4,class:'nm'},n);if(n==='Abuja')el(s,'text',{x:x(f.lo),y:y(f.f(f.lo))+24,class:'nm'},n)}
 };
 $('pa').onclick=()=>{mode='pa';scat()};$('pc').onclick=()=>{mode='pc';scat()};
+
+// Viction charts: weekly users, weekly contracts, or one day hour by hour
+let vm=0;const VT=[['Active addresses peaked in the week of 18\u00a0November','Addresses that sent a transaction, each week from November 2024 to January 2025.','Week starting','Active addresses'],['Contract use jumped in the week of 6\u00a0January','Smart contracts used, each week from November 2024 to January 2025.','Week starting','Active contracts'],['No hour strayed more than 17% from normal','Transactions each hour, from 03:00 on Monday 20 to 03:00 on Tuesday 21 January 2025, UTC.','Hour','Transactions']];
+const vic=()=>{const s=$('vc'),W=s.clientWidth,H=380,l=54,r=6,t=26,b=44,wk=vm<2,D=wk?VIC.weeks.map(x=>[x[0],x[vm+1]]):VIC.hours.map(x=>[String(x[0]).padStart(2,'0')+':00',x[1],x[2]]),mx=[100000,10000,25000][vm],pk=wk?D.reduce((a,x,i)=>x[1]>D[a][1]?i:a,0):11,y=v=>H-b-(H-t-b)*v/mx,st=(W-l-r)/D.length,small=W<620,N=v=>v.toLocaleString('en-GB');
+  document.querySelectorAll('.vic .seg button').forEach((x,i)=>x.setAttribute('aria-pressed',i===vm));$('vh').textContent=VT[vm][0];$('vs').textContent=VT[vm][1];
+  $('vn').textContent=(wk?'The last bar covers only the first day or so of its week. ':'The line shows the usual level for that hour. ')+(vm===0?'One person can own many addresses. ':'')+'Figures are the ones published in my Dune dashboard in January 2025.';
+  $('vt').innerHTML=`<tr><th>${VT[vm][2]}</th><th>${VT[vm][3]}</th>${wk?'':'<th>Usual level</th>'}</tr>`+D.map(x=>`<tr>${x.map((v,i)=>`<td>${i?N(v):v}</td>`).join('')}</tr>`).join('');
+  s.replaceChildren();for(const v of [0,mx/2,mx]){el(s,'line',{x1:l,x2:W-r,y1:y(v),y2:y(v),stroke:'var(--rule)'});el(s,'text',{x:l-8,y:y(v)+5,'text-anchor':'end'},N(v))}
+  D.forEach((x,i)=>{const X=l+st*i,g=Math.min(st*.24,18),hot=i===pk,part=wk&&i===D.length-1,bar=el(s,'rect',{x:X+g/2,width:st-g,y:y(x[1]),height:H-b-y(x[1]),fill:hot?'var(--hot)':'var(--ind)',opacity:part?.4:1});
+    if(!still)bar.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:500,delay:i*(wk?40:16),easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'});bar.style.transformOrigin=`0 ${H-b}px`;
+    if(wk?(!small||i%2===0):i%(small?6:3)===0)el(s,'text',{x:X+st/2,y:H-b+22,'text-anchor':'middle'},x[0]);
+    if(hot)el(s,'text',{x:X+st/2,y:wk?y(x[1])-8:y(23600),'text-anchor':i?'middle':'start',class:'nm',...(i?{}:{x:X+g/2})},wk?N(x[1]):'14:00 was 16.3% below usual');
+    const hit=el(s,'rect',{x:X,y:t,width:st,height:H-t-b,fill:'transparent'});hit.onpointermove=e=>show(e,`${wk?'Week of ':''}${x[0]}\n${N(x[1])} ${VT[vm][3].toLowerCase()}${wk?(part?' (part week)':''):'\nUsually '+N(x[2])}`);hit.onpointerleave=hide});
+  if(!wk)for(const [c,w] of [['var(--pap)',7],['var(--ink)',2.5]])el(s,'polyline',{points:D.map((x,i)=>`${l+st*(i+.5)},${y(x[2])}`).join(' '),fill:'none',stroke:c,'stroke-width':w,'pointer-events':'none'})};
+document.querySelectorAll('.vic .seg button').forEach((x,i)=>x.onclick=()=>{vm=i;vic()});
 
 // Books: BOOKS.t = titles, BOOKS.n = [index, similarity x 1000, ...]
 if(typeof BOOKS!=='undefined'){
@@ -103,7 +122,7 @@ $('dsc').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText('yos
 
 // Menu follows the page
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash)),scr=()=>{const y=innerHeight*.45;let b=links.length-1,t=-1e9;secs.forEach((s,i)=>{const r=s.getBoundingClientRect().top;if(r<=y&&r>t){t=r;b=i}});links.forEach((a,i)=>{a.classList.toggle('on',i===b);if(i===b)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});if(!anim)anim=requestAnimationFrame(tick)};
-addEventListener('scroll',scr,{passive:true});const all_=()=>{lay();calc();scat();P0=prog();place(P0);scr()};reset();all_();document.fonts?.ready.then(()=>{calc();scat()});
+addEventListener('scroll',scr,{passive:true});const all_=()=>{lay();calc();scat();vic();P0=prog();place(P0);scr()};reset();all_();document.fonts?.ready.then(()=>{calc();scat()});
 let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ww||!mob){ww=innerWidth;all_()}});
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(()=>ppl(1),900)}}),{threshold:.5}).observe($('ppl'));
 }
