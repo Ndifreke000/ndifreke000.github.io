@@ -16,6 +16,7 @@ Then open http://127.0.0.1:8765.
 | --- | --- |
 | `index.html` | Page text, styles and the desk drawing |
 | `assets/app.js` | Previews, sorting, demos, project details and the question box |
+| `assets/clips/` | Seven short clips that play in the project previews |
 | `assets/data.js` | Projects, jobs and the cost model figures |
 | `assets/books.js` | Book suggestions from my recommender (673 books) |
 | `assets/cities.js` | Synthetic data for eight cities, 2015 to 2024 |
@@ -29,7 +30,7 @@ Then open http://127.0.0.1:8765.
 
 ## Slow connections
 
-When the browser reports data saving or a 2G connection, project previews show text without pictures.
+When the browser reports data saving or a 2G connection, project previews show text without pictures or clips. Clips also stay off when the visitor has asked for less motion.
 
 ## Credits
 
